@@ -1,0 +1,6 @@
+Resource	Scope	Provider
+HapMap3 and LD scores	European LD and native blocks	pleioh2g commit ce920667af192664bfcdf6805af3bcb6bd5dd8a0
+1000 Genomes	European GRCh37 PLINK	https://www.internationalgenome.org/
+eQTL Catalogue	Expression and splicing molecular traits	https://www.ebi.ac.uk/eqtl/
+Human Protein Atlas	Brain cell expression	https://www.proteinatlas.org/
+brainSCOPE	GRCh38 adult_bcCREs.bed and Exc.PeakCalls.bed	https://brainscope.gersteinlab.org/integrative_files.html

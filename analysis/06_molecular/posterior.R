@@ -1,0 +1,76 @@
+suppressPackageStartupMessages(library(data.table))
+suppressPackageStartupMessages(library(susieR))
+suppressPackageStartupMessages(library(coloc))
+args<-commandArgs(TRUE)
+fn0<-"work/molecular"
+soft<-function(v){
+ if(!any(is.finite(v)))stop("Invalid Bayes factor")
+ w<-exp(v-max(v[is.finite(v)]));w[!is.finite(w)]<-0;w/sum(w)
+}
+zlog<-function(x){m<-max(x);if(!is.finite(m))return(m);m+log(sum(exp(x-m)))}
+posterior_pair<-function(a,b,p12,p=1e-4){
+ r<-sum(soft(a)*soft(b))
+ v<-c(0,log(p)+zlog(a),log(p)+zlog(b),2*log(p)+zlog(a)+zlog(b)+log(max(0,1-r)),log(p12)+zlog(a)+zlog(b)+log(r))
+ exp(v-zlog(v))
+}
+joint<-function(a,b,c,p12,p123,p=1e-4){
+ u<-soft(a);v<-soft(b);w<-soft(c)
+ h12<-sum(u*v);h13<-sum(u*w);h23<-sum(v*w);h123<-sum(u*v*w)
+ comps<-c(1-h12-h13-h23+2*h123,h12-h123,h13-h123,h23-h123,h123)
+ if(any(comps < -1e-9))stop("Numerical partition error")
+ comp<-pmax(0,comps)*c(p^3,p12*p,p12*p,p12*p,p123)
+ comp/sum(comp)
+}
+s1<-c(32,rep(0,299));s2<-c(0,32,rep(0,298));s3<-c(0,0,32,rep(0,297))
+stopifnot(joint(s1,s1,s1,1e-6,1e-8)[5]>.99,joint(s1,s2,s3,1e-6,1e-8)[1]>.99,
+ joint(s1,s1,s2,1e-6,1e-8)[2]>.99)
+toy<-coloc::coloc.bf_bf(setNames(s1,paste0('v',1:300)),setNames(s2,paste0('v',1:300)),p12=5e-6,trim_by_posterior=FALSE)
+if(!is.null(toy$summary$PP.H4.abf))
+    stopifnot(abs(as.numeric(toy$summary$PP.H4.abf)-posterior_pair(s1,s2,5e-6)[5])<1e-6)
+d<-fread(file.path(fn0,"design.tsv"))[status=="READY"]
+d<-d[(seq_len(.N)-1)%%as.integer(args[2])==as.integer(args[1])]
+for(j in seq_len(nrow(d))){
+ q<-d[j];root<-file.path(fn0,q$key);dest<-paste0(root,".result.tsv")
+ if(file.exists(dest))next
+ x<-fread(paste0(root,".tsv"))
+ n<-nrow(x)
+ R<-matrix(readBin(q$ld_file,numeric(),n*n,endian="little"),n,n)
+ dimnames(R)<-list(x$snp,x$snp)
+ res<-tryCatch({
+    fit<-lapply(1:3,function(i)
+        susie_rss(z=setNames(x[[paste0("z",i)]],x$snp),R=R,n=as.numeric(q[[paste0("n",i)]]),L=5,max_iter=300,
+        coverage=.95,min_abs_corr=.5))
+    cs<-lapply(fit,function(f)f$sets$cs_index)
+    conv<-sapply(fit,function(f)isTRUE(f$converged))
+    q[, `:=`(n_cs1=length(cs[[1]]),n_cs2=length(cs[[2]]),n_cs3=length(cs[[3]]),
+        converged1=conv[1],converged2=conv[2],converged3=conv[3])]
+    if(!all(conv))q[,status:="TRIO_SUSIE_NONCONVERGENCE"] else
+    if(min(lengths(cs))==0)q[,status:="TRIO_LOW_OR_MISSING_CREDIBLE_SET"] else {
+        comb<-expand.grid(i=cs[[1]],j=cs[[2]],k=cs[[3]])
+        rbindlist(lapply(seq_len(nrow(comb)),function(g){
+            p<-comb[g,]
+            v<-list(fit[[1]]$lbf_variable[p$i,],fit[[2]]$lbf_variable[p$j,],fit[[3]]$lbf_variable[p$k,])
+            peaks<-vapply(v,function(p)x$rs[which.max(p)],"")
+            cg<-function(f,i)paste(x$rs[f$sets$cs[[match(i,f$sets$cs_index)]]],collapse=",")
+            rbindlist(lapply(1:3,function(h){
+                prior2<-c(1e-6,5e-6,1e-5)[h];prior3<-c(1e-8,1e-7,1e-6)[h]
+                aa<-posterior_pair(v[[1]],v[[2]],prior2)
+                bb<-posterior_pair(v[[1]],v[[3]],prior2)
+                cc<-posterior_pair(v[[2]],v[[3]],prior2)
+                dd<-joint(v[[1]],v[[2]],v[[3]],prior2,prior3)
+                triple<-soft(v[[1]]+v[[2]]+v[[3]])
+                cbind(q,data.table(status_out="TRIO_CONDITIONAL_POSTERIORS",cs1=p$i,cs2=p$j,cs3=p$k,
+                 lead1=peaks[1],lead2=peaks[2],lead3=peaks[3],top_joint_rs=x$rs[which.max(triple)],
+                 cs_gwas1=cg(fit[[1]],p$i),cs_gwas2=cg(fit[[2]],p$j),cs_qtl=cg(fit[[3]],p$k),
+                 prior_p12=prior2,prior_p123=prior3,
+                 H3_disease_cog=aa[4],H4_disease_cog=aa[5],H3_disease_qtl=bb[4],H4_disease_qtl=bb[5],
+                 H3_cog_qtl=cc[4],H4_cog_qtl=cc[5],
+                 conditional_triple_shared=dd[5],conditional_all_distinct=dd[1],
+                 conditional_disease_cog_only=dd[2],conditional_disease_qtl_only=dd[3],conditional_cog_qtl_only=dd[4]))
+            }))
+        }))
+    }
+ },error=function(e)q[,`:=`(status="TRIO_NUMERIC_OR_API_FAILURE",reason=conditionMessage(e))])
+ tmp<-paste0(dest,".tmp");fwrite(res,tmp,sep="\t",na="NA")
+ stopifnot(file.rename(tmp,dest))
+}

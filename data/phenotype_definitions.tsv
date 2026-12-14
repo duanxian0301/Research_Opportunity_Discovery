@@ -1,0 +1,114 @@
+Row ID	Phenotype	Trait or disorder code	Phenotype definition	Overlap or scope
+S1-0001	Alzheimer disease	AD_CLIN	Clinically diagnosed Alzheimer disease; excludes proxy cases and major biobank branches	Clinical cohorts; overlapping consortium controls and nested releases possible
+S1-0002	Parkinson disease	PD	Clinically diagnosed Parkinson disease; excludes family-history proxies	Clinical European member. The constant LDSC input N differs from the paper-wide sample count. Source is a preprint.
+S1-0003	Amyotrophic lateral sclerosis	ALS	Clinically diagnosed amyotrophic lateral sclerosis; excludes proxy cases	Overlap with other trial or consortium controls is unquantified
+S1-0004	Multiple sclerosis	MS_EUR	Multiple sclerosis susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0005	Migraine	MIG	Million Veteran Program ICD-based migraine (PheCode 340)	Consortium datasets may share cohorts and controls
+S1-0006	Epilepsy	EPI	Epilepsy susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0007	Schizophrenia	SCZ	Schizophrenia susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0008	Bipolar disorder	BIP	Bipolar disorder susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0009	Major depressive disorder	MDD	Major depressive disorder susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0010	Anxiety disorder	ANX	Anxiety disorder susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0011	Obsessive–compulsive disorder	OCD	Obsessive–compulsive disorder susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0012	Post-traumatic stress disorder	PTSD	Post-traumatic stress disorder susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0013	Attention-deficit/hyperactivity disorder	ADHD	Attention-deficit/hyperactivity disorder susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0014	Autism spectrum disorder	ASD	Autism spectrum disorder susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0015	Tourette syndrome	TS	Tourette syndrome susceptibility; case–control GWAS	Consortium datasets may share cohorts and controls
+S1-0016	Anorexia nervosa	AN	Clinical case–control anorexia nervosa; EUR fixed-effect meta-analysis	Median variant-effective N across eligible HM3 SNPs. LDSC uses the reported per-SNP 2×Neff_half. UK Biobank and Estonian Biobank contribute to the source meta-analysis.
+S1-0017	Cannabis use disorder	CUD	European public case–control CUD (sud2020-cud)	First SNP: 12,947 cases, 341,020 controls. These counts are SNP-specific.
+S1-0018	Left hippocampal volume	Hippocampus_L	Hippocampus_L	UNKNOWN exact participant intersection
+S1-0019	Left putamen volume	Putamen_L	Putamen_L	UNKNOWN exact participant intersection
+S1-0020	Mean left cortical thickness	Cortex_thick_L	Cortex_thick_L	UNKNOWN exact participant intersection
+S1-0021	Estimated total intracranial volume	Brain_eTIV	Brain_eTIV	UNKNOWN exact participant intersection
+S1-0022	Fractional anisotropy, corpus callosum genu	FA_genu	FA_genu	UNKNOWN exact participant intersection
+S1-0023	Left accumbens T2*	T2star_accumbens_L	T2star_accumbens_L	UNKNOWN exact participant intersection
+S1-0024	White matter hyperintensity volume	WMH	WMH	UNKNOWN exact participant intersection
+S1-0025	Systolic blood pressure	SBP	SBP	UNKNOWN exact participant intersection
+S1-0026	Body mass index	BMI	BMI	UNKNOWN exact participant intersection
+S1-0027	LDL cholesterol	LDL_C	LDL_C	UNKNOWN exact participant intersection
+S1-0028	Glycoprotein acetyls	GlycA	GlycA	UNKNOWN exact participant intersection
+S1-0029	Creatinine	Creatinine	Creatinine	UNKNOWN exact participant intersection
+S1-0030	Monocyte	Monocyte	Monocyte	UNKNOWN exact participant intersection
+S1-0031	Platelet	Platelet	Platelet	UNKNOWN exact participant intersection
+S1-0032	Fried frailty score	Frailty	Composite Fried phenotype score	UNKNOWN exact participant intersection
+S1-0033	Isoleucine	Ile	Ile	UNKNOWN exact participant intersection
+S1-0034	Docosahexaenoic acid (absolute concentration)	DHA	DHA	UNKNOWN exact participant intersection
+S1-0035	Glucose	Glucose	Glucose	UNKNOWN exact participant intersection
+S1-0036	HDL cholesterol	HDL_C	HDL_C	UNKNOWN exact participant intersection
+S1-0037	Immature platelet fraction	INT_IPFpct	IPF%	UNKNOWN exact participant intersection
+S1-0038	Mean corpuscular volume	INT_MCV	Mean corpuscular volume	UNKNOWN exact participant intersection
+S1-0039	Fluid intelligence	Fluid	fluid intelligence score	UNKNOWN exact participant intersection
+S1-0040	Reaction time	Reaction	mean touchscreen reaction time	UNKNOWN exact participant intersection
+S1-0041	Forced expiratory volume in 1 s	FEV1	forced expiratory volume in 1 s	UNKNOWN exact participant intersection
+S1-0042	Grip strength	Grip	left-hand grip strength	UNKNOWN exact participant intersection
+S1-0043	Neuroticism	Neuroticism	neuroticism score	UNKNOWN exact participant intersection
+S1-0044	Daily walking duration	DailyWalkingMinutes	reported duration of walks	UNKNOWN exact participant intersection
+S1-0045	RF1	RF1	Net25 Node1 amplitude, cerebellum/precuneus default mode	UNKNOWN exact participant intersection
+S1-0046	Healthspan	Healthspan	time to first major morbidity or death	UNKNOWN exact participant intersection
+S1-0047	ANTS Amyg L	ANTS_Amyg_L	left.amygdala	Participant overlap may be present in biobank traits
+S1-0048	ANTS Caud L	ANTS_Caud_L	left.caudate	Participant overlap may be present in biobank traits
+S1-0049	ANTS Caud R	ANTS_Caud_R	right.caudate	Participant overlap may be present in biobank traits
+S1-0050	ANTS Ent L	ANTS_Ent_L	left.entorhinal	Participant overlap may be present in biobank traits
+S1-0051	ANTS Ent R	ANTS_Ent_R	right.entorhinal	Participant overlap may be present in biobank traits
+S1-0052	ANTS GVol	ANTS_GVol	GVol	Participant overlap may be present in biobank traits
+S1-0053	ANTS Hipp R	ANTS_Hipp_R	right.hippocampus	Participant overlap may be present in biobank traits
+S1-0054	ANTS SFG L	ANTS_SFG_L	left.superior.frontal	Participant overlap may be present in biobank traits
+S1-0055	ANTS Thal L	ANTS_Thal_L	left.thalamus.proper	Participant overlap may be present in biobank traits
+S1-0056	ANTS V3	ANTS_V3	3rd.ventricle	Participant overlap may be present in biobank traits
+S1-0057	ANTS WVol	ANTS_WVol	WVol	Participant overlap may be present in biobank traits
+S1-0058	RF10	RF10	Net25 Node10 pre/postcentral motor amplitude	Participant overlap may be present in biobank traits
+S1-0059	RF15	RF15	Net25 Node15 cerebellar amplitude	Participant overlap may be present in biobank traits
+S1-0060	RF16	RF16	Net25 Node16 frontal salience/executive amplitude	Participant overlap may be present in biobank traits
+S1-0061	RF3	RF3	Net25 Node3 parietal attention/salience/executive amplitude	Participant overlap may be present in biobank traits
+S1-0062	TBSS ALIC MD	TBSS_ALIC_MD	Anterior limb internal capsule mean diffusivity	Participant overlap may be present in biobank traits
+S1-0063	TBSS Average MD	TBSS_Average_MD	Whole white-matter mean diffusivity	Participant overlap may be present in biobank traits
+S1-0064	TBSS BCC FA	TBSS_BCC_FA	Corpus callosum body fractional anisotropy	Participant overlap may be present in biobank traits
+S1-0065	TBSS CGH MD	TBSS_CGH_MD	Hippocampal cingulum mean diffusivity	Participant overlap may be present in biobank traits
+S1-0066	TBSS CST FA	TBSS_CST_FA	Corticospinal tract fractional anisotropy	Participant overlap may be present in biobank traits
+S1-0067	TBSS PTR FA	TBSS_PTR_FA	Posterior thalamic radiation fractional anisotropy	Participant overlap may be present in biobank traits
+S1-0068	TBSS SCC FA	TBSS_SCC_FA	Splenium fractional anisotropy	Participant overlap may be present in biobank traits
+S1-0069	TBSS UNC FA	TBSS_UNC_FA	Uncinate fasciculus fractional anisotropy	Participant overlap may be present in biobank traits
+S1-0070	RDW SD	INT_RDW_SD	Red cell distribution width — standard deviation	Participant overlap may be present in biobank traits
+S1-0071	IRF	INT_IRF	Immature fraction of reticulocytes	Participant overlap may be present in biobank traits
+S1-0072	MCH	INT_MCH	Mean corpuscular hemoglobin	UNKNOWN exact participant intersection
+S1-0073	MCHC	INT_MCHC	Mean corpuscular hemoglobin concentration	UNKNOWN exact participant intersection
+S1-0074	RBCn	INT_RBCn	Red blood cell count	Participant overlap may be present in biobank traits
+S1-0075	MPV	INT_MPV	Mean platelet volume	UNKNOWN exact participant intersection
+S1-0076	PCT	INT_PCT	Plateletcrit	UNKNOWN exact participant intersection
+S1-0077	PLT FSC DW	INT_PLT_FSC_DW	Platelet forward scatter distribution width	Participant overlap may be present in biobank traits
+S1-0078	PLT SFL DW	INT_PLT_SFL_DW	Platelet side fluorescence distribution width	Participant overlap may be present in biobank traits
+S1-0079	Walking pace	WALK_PACE	UKB 924 self-reported usual walking pace	Participant overlap may be present in biobank traits
+S1-0080	LYMPHn	INT_LYMPHn	Lymphocyte count	Participant overlap may be present in biobank traits
+S1-0081	NEUTn	INT_NEUTn	Neutrophil count	Participant overlap may be present in biobank traits
+S1-0082	EOn	INT_EOn	Eosinophil count	Participant overlap may be present in biobank traits
+S1-0083	LY SSC	INT_LY_SSC	Lymphocyte side scatter	Participant overlap may be present in biobank traits
+S1-0084	LY SFL	INT_LY_SFL	Lymphocyte side fluorescence	Participant overlap may be present in biobank traits
+S1-0085	Alanine	Ala	Ala	UNKNOWN exact participant intersection
+S1-0086	Linoleic acid	LA	LA	UNKNOWN exact participant intersection
+S1-0087	Monounsaturated fatty acids	MUFA	MUFA	Participant overlap may be present in biobank traits
+S1-0088	Saturated fatty acids	SFA	SFA	Participant overlap may be present in biobank traits
+S1-0089	Albumin	Albumin	Albumin	UNKNOWN exact participant intersection
+S1-0090	Lactate	Lactate	Lactate	UNKNOWN exact participant intersection
+S1-0091	β-hydroxybutyrate	bOHbutyrate	bOHbutyrate	UNKNOWN exact participant intersection
+S1-0092	Mean LDL particle diameter	LDL_size	LDL_size	UNKNOWN exact participant intersection
+S1-0093	S HDL TG	S_HDL_TG	S_HDL_TG	Participant overlap may be present in biobank traits
+S1-0094	S VLDL CE	S_VLDL_CE	S_VLDL_CE	Participant overlap may be present in biobank traits
+S1-0095	S HDL L	S_HDL_L	S_HDL_L	Participant overlap may be present in biobank traits
+S1-0096	Frailty index		Deficit accumulation index	UK Biobank plus TwinGene. Distinct construct from Fried score.
+S1-0097	Observed FIS1		Measured baseline UK Biobank field 20016	Shared UK Biobank participants possible.
+S1-0098	Visual pairs-matching performance		UK Biobank field 399, reverse-coded errors	Shared UK Biobank participants possible.
+S1-0099	Trail Making Alpha Numeric		Reverse-coded log completion time	Component of the discovery meta-analysis.
+S1-0100	Glycoprotein acetyls		Absolute NMR concentration	Disorder GWAS held fixed across metabolite resources.
+S1-0101	Absolute DHA		Absolute NMR concentration, excluding DHA percentage	Disorder GWAS held fixed across metabolite resources.
+S1-0102	Trail Making Alpha Numeric	TMA_exec	Reverse-coded duration of alphanumeric trail making	Introduced after the original 78-trait screen
+S1-0103	Visual pairs-matching performance	PairsMemory	Reverse-coded visual pairs-matching errors	Introduced after the original 78-trait screen
+S1-0104	Body mass index		Body mass index; measured BMI quantitative	Same BMI construct, alternate cohort/resource
+S1-0105	Grip strength		Dynamometer right grip vs Neale left grip; IRNT	Contralateral grip measurement and GWAS sensitivity
+S1-0106	Walking pace		UKB field 924 usual self-reported pace	Same self-report item, alternative UK Biobank analysis
+S1-0107	Alzheimer disease	AD_CLIN_ALT	Alternative case–control GWAS	Possible overlap across disorder GWAS releases
+S1-0108	Parkinson disease	PD_ALT	Alternative case–control GWAS	Includes clinical strata also represented in the discovery member; cohort composition differs. Median N from the frozen LDSC input.
+S1-0109	Schizophrenia	SCZ_ALT	Alternative case–control GWAS	Possible overlap across disorder GWAS releases
+S1-0110	Attention-deficit/hyperactivity disorder	ADHD_ALT	Alternative case–control GWAS	Possible overlap across disorder GWAS releases
+S1-0111	Major depressive disorder	MDD_ALT	Alternative case–control GWAS	Possible overlap across disorder GWAS releases
+S1-0112	Post-traumatic stress disorder	PTSD_ALT	Alternative case–control GWAS	Possible overlap across disorder GWAS releases
+S1-0113	Amyotrophic lateral sclerosis	ALS2016	Alternative case–control GWAS	Possible overlap across disorder GWAS releases

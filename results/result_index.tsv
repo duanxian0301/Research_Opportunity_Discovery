@@ -1,0 +1,14 @@
+table	records	first_id	last_id
+S1 GWAS datasets	113	S1-0001	S1-0113
+S2 Genetic correlations	1363	S2-0001	S2-1363
+S3 Multisystem PHBC	523	S3-0001	S3-0523
+S4 Physical concentration	57	S4-0001	S4-0057
+S5 Physical sensitivity	144	S5-0001	S5-0144
+S6 Cognitive information	211	S6-0001	S6-0211
+S7 Cognitive sensitivity	288	S7-0001	S7-0288
+S8 Metabolic sharing	79	S8-0001	S8-0079
+S9 Metabolic portability	272	S9-0001	S9-0272
+S10 Shared associations	225	S10-0001	S10-0234
+S11 Fine-mapping and coloc	626	S11-0001	S11-0659
+S12 Regional validation	18	S12-0001	S12-0018
+S13 Molecular evidence	59	S13-0001	S13-0059

@@ -1,0 +1,11 @@
+component	version_or_configuration
+R	4.4.0 ucrt
+pleioh2g	0.1.0 ce920667af192664bfcdf6805af3bcb6bd5dd8a0
+PHBC seeds	123 internal, 20261211 outer
+Conditional null seeds	62100 + original index, 62107 clinical AN; 72300 + scenario index for external
+PLACO+	0.2.0
+susieR	0.14.2
+coloc	6.0.1
+data.table	1.18.2.1
+Python	3.10.16
+Numerical libraries	NumPy 2.0.1; SciPy 1.15.2; pandas 2.2.3; Numba 0.61.2

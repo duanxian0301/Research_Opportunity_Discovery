@@ -1,0 +1,11 @@
+cff-version: 1.2.0
+message: "Please cite this software using the metadata below."
+title: "Multisystem genetic sharing reveals physical, cognitive and metabolic profiles of brain disorders"
+type: software
+authors:
+  - given-names: Jing
+    family-names: Shen
+version: 1.0.0
+date-released: 2026-12-15
+repository-code: "https://github.com/duanxian0301/Research_Opportunity_Discovery"
+license: MIT

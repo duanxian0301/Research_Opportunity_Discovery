@@ -1,0 +1,9 @@
+# Analysis workflow
+
+1. Resolve the releases in the GWAS inventory. For clinical AN, pass the provider file, header skip count and indexed HapMap3 reference with SNP, A1, A2, CHR and BP to clinical.harmonize. The native regression kernels take aligned arrays on a common mask and ordered contiguous block boundaries.
+2. Use the full S and I estimates followed by 200 native deletions in the same trait order. The sharing routines contain module selection, multiple-testing adjustment and projection calculations. In R, set PLEIOH2G_SOURCE to the recorded checkout and source analysis/02_sharing/formal.R from the repository root. The native object requires S, I, S_jackknife, ordered indices and the mask digest.
+3. The physical and cognitive conditional tests and metabolic sensitivity routines read the covariance arrays in the documented trait order. Keep each comparison on its matching mask. Use the reported full and delete-block arrays for paired uncertainty.
+4. For the regional routines, prepare dense arrays in work/dense, the official PLACO v0.2.0 script in work/PLACO, and European GRCh37 PLINK reference files in work/reference. Execute analysis/05_regional/scan.py and then analysis/05_regional/loci.py. The SuSiE-RSS routine consumes work/regions/design.tsv and takes a zero-based shard index and the total number of shards.
+5. Run the molecular conditional posterior routine on the feature-level design in work/molecular. Expression and regulatory interval routines require the provider inputs listed in the reference inventory. The plotting entry point uses the frozen spreadsheets.
+
+The analysis directory preserves study routines with documented dependencies. Release-specific input adapters, all original orchestration, and independent verification from the original GWAS through every published table remain incomplete.

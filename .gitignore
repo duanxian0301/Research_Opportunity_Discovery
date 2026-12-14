@@ -1,0 +1,10 @@
+work/
+/0*_*/
+!analysis/**/
+results/tables/
+__pycache__/
+*.xlsx
+*.npz
+*.gz
+*.zip
+.env
